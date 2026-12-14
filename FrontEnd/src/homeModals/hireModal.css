@@ -1,0 +1,414 @@
+.hm {
+  direction: rtl;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: grid;
+  place-items: center;
+
+  background: transparent;
+  padding: 16px; /* کمی کمتر تا جا بهتر شود */
+
+  isolation: isolate;
+}
+
+.hm::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.10);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  z-index: 0;
+}
+
+.hm__content {
+  position: relative;
+  z-index: 1;
+
+  width: min(1100px, 100%);
+  max-height: calc(100vh - 32px);
+
+  overflow: hidden; /* اسکرول فقط داخل hm__scroll */
+}
+
+.hm__scroll {
+  width: 100%;
+  max-height: calc(100vh - 32px);
+
+  overflow: auto;
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+
+  padding: 56px 0 8px; /* فضای دکمه بستن */
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* محتوا داخل اسکرول راست به چپ بماند */
+.hm__scroll > * {
+  direction: rtl;
+}
+
+.hm__scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.hm__scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.hm__scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.hm__scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.30);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.hm__scrollOuter {
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+
+  padding-top: 56px;   /* جا برای دکمه بستن */
+  padding-bottom: 8px;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  direction: ltr; /* فقط برای اینکه اسکرول بار سمت راست بیفتد */
+}
+
+.hm__scrollInner {
+  direction: rtl; /* کل محتوا RTL بماند */
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 2px; /* جلوگیری از بریدگی سایه ها */
+}
+
+.hm__closeBtn {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  outline: 0;
+  cursor: pointer;
+
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow: 10px 10px 22px rgba(0, 0, 0, 0.25), -10px -10px 22px rgba(255, 255, 255, 0.10);
+  transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease, border-color 160ms ease, color 160ms ease;
+
+  color: rgba(255, 255, 255, 0.88);
+  display: grid;
+  place-items: center;
+
+  z-index: 2;
+
+  padding: 0;       /* مهم */
+  line-height: 0;   /* مهم */
+}
+
+.hm__closeBtn:hover {
+  color: rgba(255, 255, 255, 0.95);
+
+  background: rgba(174, 17, 0, 0.55);
+  border-color: rgba(174, 17, 0, 0.55);
+  box-shadow: 6px 6px 14px rgba(0, 0, 0, 0.25), -6px -6px 14px rgba(255, 255, 255, 0.10);
+}
+
+.hm__closeBtn:active {
+  transform: translateX(-50%) scale(0.98);
+  box-shadow: inset 2px 2px 8px rgba(0, 0, 0, 0.28), inset -2px -2px 8px rgba(255, 255, 255, 0.10);
+}
+
+.hm__closeIcon {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.hm__closeIcon svg {
+  display: block;   /* مهم */
+  width: 20px;
+  height: 20px;
+}
+
+.hm__card {
+  border-radius: 26px;
+  padding: 18px;
+
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(34px);
+  -webkit-backdrop-filter: blur(34px);
+
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow: 18px 18px 40px rgba(0, 0, 0, 0.22);
+
+  color: rgba(255, 255, 255, 0.90);
+  min-width: 0;
+  width: 100%;
+}
+
+.hm__title {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hm__list {
+  display: grid;
+  gap: 10px;
+}
+
+.hm__item {
+  padding: 12px 12px;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 10px 10px 28px rgba(0, 0, 0, 0.18);
+
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.9;
+}
+
+.hm__note {
+  margin: 12px 0 0 0;
+  line-height: 1.9;
+  font-weight: 700;
+  font-size: 13px;
+
+  padding: 12px 12px;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hm__form {
+  display: grid;
+  gap: 12px;
+}
+
+.hm__grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hm__label {
+  display: grid;
+  gap: 8px;
+}
+
+.hm__labelText {
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+}
+
+.hm__input,
+.hm__textarea {
+  border: 0;
+  outline: 0;
+
+  border-radius: 999px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
+
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow: inset 2px 2px 10px rgba(0, 0, 0, 0.28), inset -2px -2px 10px rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  transition: box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.hm__textarea {
+  border-radius: 22px;
+  resize: vertical;
+}
+
+.hm__input:focus,
+.hm__textarea:focus {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 1px 1px 8px rgba(0, 0, 0, 0.30), inset -1px -1px 8px rgba(255, 255, 255, 0.12);
+}
+
+.hm__input::placeholder,
+.hm__textarea::placeholder {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.hm__file {
+  display: block;
+  position: relative;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hm__fileInput {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.hm__fileFake {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-radius: 999px;
+  padding: 12px 14px;
+
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow: inset 2px 2px 10px rgba(0, 0, 0, 0.28), inset -2px -2px 10px rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  color: rgba(255, 255, 255, 0.90);
+  font-weight: 800;
+
+  transition: box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.hm__fileHint {
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.hm__file:hover .hm__fileFake {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.hm__checkRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 12px;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hm__checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+}
+
+.hm__checkText {
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.8;
+}
+
+.hm__submitBtn {
+  margin-top: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  outline: 0;
+  cursor: pointer;
+
+  padding: 12px 14px;
+  border-radius: 999px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow: 10px 10px 22px rgba(0, 0, 0, 0.25), -10px -10px 22px rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.92);
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.hm__submitBtn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow: 6px 6px 14px rgba(0, 0, 0, 0.25), -6px -6px 14px rgba(255, 255, 255, 0.10);
+}
+
+.hm__submitBtn:active {
+  transform: translateY(0px) scale(0.99);
+  box-shadow: inset 2px 2px 10px rgba(0, 0, 0, 0.30), inset -2px -2px 10px rgba(255, 255, 255, 0.10);
+}
+
+.hm__tinyHint {
+  margin: 8px 0 0 0;
+  font-size: 12px;
+  line-height: 1.9;
+  font-weight: 700;
+  opacity: 0.86;
+
+  padding: 10px 12px;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 950px) {
+  /* .hm__content {
+    grid-template-columns: 1fr;
+  } */
+  .hm__grid2 {
+    grid-template-columns: 1fr;
+  }
+  .hm__scrollInner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm__closeBtn,
+  .hm__submitBtn,
+  .hm__fileFake,
+  .hm__input,
+  .hm__textarea {
+    transition: none;
+  }
+}

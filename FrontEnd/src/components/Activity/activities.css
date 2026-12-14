@@ -1,0 +1,493 @@
+html, body { height: 100%; }
+
+.activity-page{
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1000px 700px at 20% 20%, rgba(255,255,255,0.10), transparent 60%),
+    radial-gradient(900px 600px at 80% 70%, rgba(255,255,255,0.08), transparent 60%),
+    linear-gradient(180deg, #10131a, #0b0d12);
+}
+
+.activity-shell{
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.activity-glass{
+  width: min(80vw, 1400px);
+  height: 90vh;
+  border-radius: 26px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 22px 70px rgba(0,0,0,0.55);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-title-row{
+  padding: 18px 22px 10px;
+}
+
+.activity-title{
+  margin: 0;
+  color: rgba(255,255,255,0.92);
+  font-size: 22px;
+  text-align: center;
+}
+
+.activities{
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.activities-scroll{
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 18px 18px;
+}
+
+/* grid */
+.activities-grid{
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 900px){
+  .activities-grid{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px){
+  .activities-grid{ grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 1500px){
+  .activities-grid{ grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* کارت با اندازه ثابت */
+.activity-card{
+  all: unset;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  height: 240px;
+  border-radius: 20px;
+}
+
+.activity-card:focus-visible{
+  outline: 2px solid rgba(255,255,255,0.40);
+  outline-offset: 3px;
+}
+
+.activity-card-perspective{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  perspective: 1400px;
+}
+
+/* border گوشه ای */
+.activity-card-border{
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.activity-card-border::before,
+.activity-card-border::after{
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  opacity: 0.35;
+  transition: width 320ms ease, height 320ms ease, opacity 320ms ease;
+  border: 1px solid rgba(255,255,255,0.85);
+}
+
+.variant-a .activity-card-border::before{
+  top: 12px;
+  left: 12px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.variant-a .activity-card-border::after{
+  bottom: 12px;
+  right: 12px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.variant-b .activity-card-border::before{
+  top: 12px;
+  right: 12px;
+  border-left: 0;
+  border-bottom: 0;
+}
+.variant-b .activity-card-border::after{
+  bottom: 12px;
+  left: 12px;
+  border-right: 0;
+  border-top: 0;
+}
+
+.activity-card:hover .activity-card-border::before,
+.activity-card:hover .activity-card-border::after{
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  opacity: 0.90;
+}
+
+/* flip wrapper */
+.activity-card-flip{
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  transform-style: preserve-3d;
+  transition: transform 520ms ease;
+}
+
+/* افکت Mythrill و lift */
+.activity-card:hover .activity-card-flip{
+  transform: translateY(-6px) rotateX(12deg) rotateY(0deg);
+}
+
+/* flip واقعی: Back ظاهر شود */
+.activity-card:hover .activity-card-flip{
+  transform: translateY(-6px) rotateX(12deg) rotateY(0deg) rotateY(180deg);
+}
+
+/* توجه: چون rotateY دوبار شد، اینجا اصلاح: */
+.activity-card-flip{
+  transform: translateY(0) rotateX(0) rotateY(0);
+}
+.activity-card:hover .activity-card-flip{
+  transform: translateY(-6px) rotateX(12deg) rotateY(180deg);
+}
+
+/* faces */
+.activity-face{
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.38);
+}
+
+.activity-face-back{
+  transform: rotateY(180deg);
+}
+
+/* مشترک: بکگراند تصویر */
+.activity-bg{
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.02);
+  transition: transform 520ms ease;
+}
+
+.activity-card:hover .activity-bg{
+  transform: scale(1.08);
+}
+
+/* جهت عکس در دو حالت */
+.variant-a .activity-bg{ background-position: left top; }
+.variant-b .activity-bg{ background-position: right bottom; }
+
+/* gradients */
+.activity-gradients{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(10,12,18,0.85), transparent 55%),
+    linear-gradient(to bottom, rgba(10,12,18,0.55), transparent 40%);
+  opacity: 0.95;
+}
+
+.back-gradients{
+  opacity: 0.90;
+  background:
+    linear-gradient(to top, rgba(10,12,18,0.92), transparent 60%),
+    linear-gradient(to bottom, rgba(10,12,18,0.75), transparent 45%);
+}
+
+/* topbar glass */
+.activity-topbar{
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(0,0,0,0.28);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.activity-card-title{
+  margin: 0;
+  color: rgba(255,255,255,0.92);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+/* Back content glass */
+.activity-back-glass{
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  border-radius: 16px;
+  padding: 12px 12px 10px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.activity-back-title{
+  color: rgba(255,255,255,0.92);
+  font-size: 13px;
+  text-align: right;
+  margin-bottom: 8px;
+}
+
+.activity-back-text{
+  color: rgba(255,255,255,0.80);
+  font-size: 12.5px;
+  line-height: 1.9;
+  text-align: right;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* modal */
+.activity-backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  z-index: 999;
+  animation: fadeIn 160ms ease-out both;
+}
+@keyframes fadeIn{
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.activity-modal{
+  width: min(980px, 92vw);
+  height: min(82vh, 780px);
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.65);
+  transform: translateY(10px) scale(0.985);
+  opacity: 0;
+  animation: popIn 220ms ease-out forwards;
+}
+@keyframes popIn{
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.activity-modal-image{
+  height: 46%;
+  background-size: cover;
+  background-position: center;
+}
+
+.activity-modal-body{
+  height: 54%;
+  padding: 18px 22px;
+  overflow: auto;
+}
+
+.activity-modal-title{
+  margin: 8px 0 10px;
+  color: rgba(255,255,255,0.92);
+  font-size: 20px;
+  text-align: right;
+  padding-right: 12px;
+}
+
+.activity-modal-desc{
+  margin: 0;
+  color: rgba(255,255,255,0.80);
+  font-size: 14px;
+  line-height: 1.9;
+  text-align: right;
+}
+
+
+/* کارت ثابت و خوش فرم */
+.activity-card{
+  all: unset;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  height: 260px;
+  border-radius: 20px;
+}
+
+/* ظرف سه بعدی */
+.activity-card-perspective{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  perspective: 1400px;
+}
+
+/* خود flip */
+.activity-card-flip{
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  transform-style: preserve-3d;
+  transition: transform 520ms ease, box-shadow 520ms ease;
+}
+
+.activity-card:hover .activity-card-flip{
+  transform: translateY(-6px) rotateX(14deg) rotateY(180deg);
+}
+
+/* دو وجه */
+.activity-face{
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+
+  box-shadow: 0 10px 28px rgba(0,0,0,0.38);
+}
+
+.activity-face-back{
+  transform: rotateY(180deg);
+}
+
+/* سطح داخلی هر رو/پشت */
+.activity-surface{
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* بکگراند عکس */
+.activity-bg{
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.02);
+  transition: transform 520ms ease;
+}
+
+.activity-card:hover .activity-bg{
+  transform: scale(1.08);
+}
+
+/* جهت عکس زوج و فرد */
+.variant-a .activity-bg{ background-position: left top; }
+.variant-b .activity-bg{ background-position: right bottom; }
+
+/* گرادین */
+.activity-gradients{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(10,12,18,0.85), transparent 55%),
+    linear-gradient(to bottom, rgba(10,12,18,0.55), transparent 40%);
+  opacity: 0.95;
+}
+
+.back-gradients{
+  opacity: 0.92;
+  background:
+    linear-gradient(to top, rgba(10,12,18,0.92), transparent 60%),
+    linear-gradient(to bottom, rgba(10,12,18,0.75), transparent 45%);
+}
+
+/* نوار شیشه ای بالا */
+.activity-topbar{
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(0,0,0,0.28);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.activity-card-title{
+  margin: 0;
+  color: rgba(255,255,255,0.92);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+/* شیشه متن پشت */
+.activity-back-glass{
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  border-radius: 16px;
+  padding: 12px 12px 10px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.activity-back-title{
+  color: rgba(255,255,255,0.92);
+  font-size: 13px;
+  text-align: right;
+  margin-bottom: 8px;
+}
+
+.activity-back-text{
+  color: rgba(255,255,255,0.80);
+  font-size: 12.5px;
+  line-height: 1.9;
+  text-align: right;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

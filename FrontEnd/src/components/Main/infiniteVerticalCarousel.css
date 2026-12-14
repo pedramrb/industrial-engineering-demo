@@ -1,0 +1,167 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.vcarousel {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(60deg, #420285, #08bdbd);
+  font-family: "Work Sans", sans-serif;
+}
+
+.vcarousel__scene {
+  width: min(560px, 96vw);
+  transition: transform 160ms ease-out;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.vcarousel__viewport {
+  --vcarousel-duration: 22s;
+
+  position: relative;
+  height: 420px; /* ارتفاع ناحیه قابل دید */
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+/* فید بالا و پایین مثل نمونه افقی ولی برای عمودی */
+.vcarousel__viewport::before,
+.vcarousel__viewport::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.vcarousel__viewport::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(66, 2, 133, 0.55), rgba(66, 2, 133, 0));
+}
+
+.vcarousel__viewport::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(8, 189, 189, 0.55), rgba(8, 189, 189, 0));
+}
+
+.vcarousel__track {
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* مهم برای seamless loop */
+  animation: vcarousel-scroll var(--vcarousel-duration) linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* با هاور روی ناحیه، انیمیشن متوقف شود */
+.vcarousel__viewport:hover .vcarousel__track {
+  animation-play-state: paused;
+}
+
+.vcarousel__group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 6px 0;
+}
+
+/* هر گروه دقیقا نیمه track است، پس -50% seamless می شود */
+@keyframes vcarousel-scroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+/* کارت ها */
+.vcarousel-card {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 6px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+  transform: translateZ(16px);
+}
+
+.vcarousel-card__head {
+  width: 86px;
+  height: 86px;
+  min-width: 86px;
+  border-radius: 50%;
+  background: #d7f7fc;
+  margin-inline-end: -38px;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.vcarousel-card__emoji {
+  font-size: 46px;
+  line-height: 1;
+}
+
+.vcarousel-card__img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  display: block;
+}
+
+.vcarousel-card__body {
+  width: 100%;
+  min-height: 86px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 18px 16px 58px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.vcarousel-card__title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.vcarousel-card__subtitle {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+/* احترام به کاربرانی که motion کم می خواهند */
+@media (prefers-reduced-motion: reduce) {
+  .vcarousel__track {
+    animation: none;
+  }
+
+  .vcarousel__scene {
+    transition: none;
+  }
+}

@@ -1,0 +1,202 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.c3dvc {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(60deg, #2e2f8f, #1693b7);
+  font-family: "Work Sans", sans-serif;
+}
+
+.c3dvc__scene {
+  width: min(980px, 96vw);
+  transition: transform 140ms ease-out;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.c3dvc__viewport {
+  position: relative;
+  width: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+  padding: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.08)
+  );
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+/* فید بالا و پایین برای عمق */
+.c3dvc__viewport::before,
+.c3dvc__viewport::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.c3dvc__viewport::before {
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(83, 61, 168, 0.55),
+    rgba(83, 61, 168, 0)
+  );
+}
+
+.c3dvc__viewport::after {
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    rgba(84, 220, 219, 0.55),
+    rgba(84, 220, 219, 0)
+  );
+}
+
+.c3dvc__stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* همه کارت ها روی هم چیده می شوند و با transform در موقعیت قرار می گیرند */
+.c3dvc__item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  will-change: transform, opacity, filter;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  transition: opacity 70ms linear, filter 90ms linear;
+}
+
+/* کارت */
+.c3dvc-card {
+  width: min(760px, calc(100% - 36px));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.12));
+}
+
+.c3dvc-card__head {
+  width: 126px;
+  height: 126px;
+  min-width: 126px;
+  border-radius: 50%;
+  background: #d8f4fb;
+  margin-inline-end: -58px;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  z-index: 2;
+}
+
+.c3dvc-card__emoji {
+  font-size: 64px;
+  line-height: 1;
+}
+
+.c3dvc-card__img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  display: block;
+}
+
+.c3dvc-card__body {
+  width: 100%;
+  min-height: 164px;
+  border-radius: 16px;
+  background: #fff;
+  padding: 28px 28px 28px 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+}
+
+.c3dvc-card__title {
+  margin: 0 0 10px;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #111;
+}
+
+.c3dvc-card__subtitle {
+  margin: 0;
+  font-size: 18px;
+  color: rgba(17, 17, 17, 0.85);
+}
+
+/* موبایل */
+@media (max-width: 900px) {
+  .c3dvc__scene {
+    width: min(100%, 96vw);
+  }
+
+  .c3dvc-card {
+    width: calc(100% - 20px);
+  }
+
+  .c3dvc-card__head {
+    width: 102px;
+    height: 102px;
+    min-width: 102px;
+    margin-inline-end: -46px;
+  }
+
+  .c3dvc-card__emoji {
+    font-size: 52px;
+  }
+
+  .c3dvc-card__img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .c3dvc-card__body {
+    min-height: 138px;
+    padding: 22px 18px 22px 78px;
+  }
+
+  .c3dvc-card__title {
+    font-size: 22px;
+  }
+
+  .c3dvc-card__subtitle {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c3dvc__scene {
+    transition: none;
+  }
+
+  .c3dvc__item {
+    transition: none;
+  }
+}

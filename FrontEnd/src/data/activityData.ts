@@ -1,0 +1,186 @@
+import type { ActivityType } from "../types/activity";
+
+// Illustrative service categories, not a list of actual client capabilities.
+export const activities: ActivityType[] = [
+    {
+      id: 1,
+      title: "طراحی مفهومی و امکان سنجی (Feasibility Study)",
+      image_src: "/images/demo/industrial-04.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 2,
+      title: "مهندسی پایه (Basic Engineering)",
+      image_src: "/images/demo/industrial-03.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 3,
+      title: "مهندسی تفصیلی (Detailed Engineering)",
+      image_src: "/images/demo/industrial-06.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 4,
+      title: "تهیه و تکمیل مدارک مناقصه (Tender Package)",
+      image_src: "/images/demo/industrial-02.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 5,
+      title: "مدیریت پروژه و کنترل پروژه (PM/PMC)",
+      image_src: "/images/demo/industrial-08.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 6,
+      title: "تدارکات و تامین تجهیزات (Procurement)",
+      image_src: "/images/demo/industrial-03.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 7,
+      title: "بازرسی فنی و کنترل کیفیت (QA/QC)",
+      image_src: "/images/demo/industrial-03.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 8,
+      title: "نصب مکانیکال تجهیزات",
+      image_src: "/images/demo/industrial-08.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 9,
+      title: "پایپینگ صنعتی و لوله کشی فرایندی",
+      image_src: "/images/demo/industrial-03.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 10,
+      title: "ساخت مخازن ذخیره و تانک فارم",
+      image_src: "/images/demo/industrial-08.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 11,
+      title: "ساخت تجهیزات تحت فشار",
+      image_src: "/images/demo/industrial-05.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 12,
+      title: "برق و ابزار دقیق (E&I)",
+      image_src: "/images/demo/industrial-03.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 13,
+      title: "سیستم کنترل و اتوماسیون (PLC/DCS/SCADA)",
+      image_src: "/images/demo/industrial-02.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 14,
+      title: "راه اندازی و پیش راه اندازی (Pre-commissioning)",
+      image_src: "/images/demo/industrial-08.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 15,
+      title: "راه اندازی و بهره برداری آزمایشی (Commissioning & SAT)",
+      image_src: "/images/demo/industrial-06.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 16,
+      title: "اورهال و تعمیرات اساسی واحدهای پالایشگاهی",
+      image_src: "/images/demo/industrial-03.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 17,
+      title: "ارتقای ایمنی فرایند (PSM) و HAZOP",
+      image_src: "/images/demo/industrial-03.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 18,
+      title: "طراحی و اجرای سیستم های اطفای حریق و اعلام حریق",
+      image_src: "/images/demo/industrial-05.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 19,
+      title: "طراحی و اجرای سیستم فلر و بازیافت بخارات",
+      image_src: "/images/demo/industrial-05.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 20,
+      title: "یوتیلیتی ها و سرویس های جانبی کارخانه",
+      image_src: "/images/demo/industrial-08.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 21,
+      title: "بویلر و سیستم های بخار و کندانس",
+      image_src: "/images/demo/industrial-07.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 22,
+      title: "آب شیرین کن و RO صنعتی",
+      image_src: "/images/demo/industrial-01.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 23,
+      title: "تصفیه پساب صنعتی و بازیافت آب",
+      image_src: "/images/demo/industrial-06.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 24,
+      title: "بسته‌های خدمات شیمیایی صنعتی",
+      image_src: "/images/demo/industrial-05.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 25,
+      title: "کاتالیست و مواد شیمیایی فرایندی",
+      image_src: "/images/demo/industrial-04.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 26,
+      title: "طراحی و اجرای خطوط انتقال و ایستگاه های پمپاژ",
+      image_src: "/images/demo/industrial-08.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 27,
+      title: "ساخت سازه فلزی و نصب صنعتی",
+      image_src: "/images/demo/industrial-07.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 28,
+      title: "عایق کاری و کلَدینگ صنعتی",
+      image_src: "/images/demo/industrial-02.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 29,
+      title: "خدمات آزمایشگاهی و آنالیز فرایندی",
+      image_src: "/images/demo/industrial-06.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+    {
+      id: 30,
+      title: "آموزش اپراتوری و انتقال دانش بهره برداری",
+      image_src: "/images/demo/industrial-08.jpg",
+      description: "معرفی نمونه این خدمت مهندسی؛ محتوای نمایشی و فاقد اطلاعات پروژه واقعی است.",
+    },
+  ];
+
